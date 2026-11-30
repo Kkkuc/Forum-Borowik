@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { HtmlInputType } from "../util/types/HtmlInputType";
 
 interface LineEditInterface {
@@ -8,7 +7,6 @@ interface LineEditInterface {
 	placeholder?: string;
 }
 const LineEdit = ({ text, setText, type, placeholder }: LineEditInterface) => {
-	useState<string>();
 	return (
 		<input
 			className="
