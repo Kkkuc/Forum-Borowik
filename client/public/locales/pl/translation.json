@@ -11,5 +11,9 @@
 	"register-page-login-page-redirect": "<paragraph>Masz już konto? <redirect>Zaloguj się</redirect> tutaj.</paragraph>",
 	"register-page-header-text": "Utwórz konto",
 	"navbar-main-menu": "Strona główna",
-	"navbar-add-thread": "Dodaj wątek"
+	"navbar-add-thread": "Dodaj wątek",
+	"add-thread-submit-button": "Dodaj",
+	"add-thread-header": "Stwórz wątek",
+	"add-thread-title-placeholder": "Nazwij swój wątek",
+	"add-thread-content-placeholder": "Nabazgraj coś..."
 }

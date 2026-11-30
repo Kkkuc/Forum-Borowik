@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router";
 import Layout from "./components/Layout";
-import CreateThreadPage from "./pages/CreateThreadPage";
+import { CreateThreadPage } from "./pages/CreateThreadPage";
 import HomePage from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFound } from "./pages/NotFound";

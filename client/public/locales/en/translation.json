@@ -11,5 +11,9 @@
 	"register-page-login-page-redirect": "<paragraph>Already have an account? <redirect>Log in</redirect> here.</paragraph>",
 	"register-page-header-text": "Create an account",
 	"navbar-main-menu": "Main Page",
-	"navbar-add-thread": "New Thread"
+	"navbar-add-thread": "New Thread",
+	"add-thread-header": "Create something",
+	"add-thread-title-placeholder": "Name your work",
+	"add-thread-content-placeholder": "Scribble...",
+	"add-thread-submit-button": "Create"
 }
