@@ -9,5 +9,7 @@
 	"register-page-confirm-password-field-placeholder": "Confirm password",
 	"register-page-primary-button-text": "Register",
 	"register-page-login-page-redirect": "<paragraph>Already have an account? <redirect>Log in</redirect> here.</paragraph>",
-	"register-page-header-text": "Create an account"
+	"register-page-header-text": "Create an account",
+	"navbar-main-menu": "Main Page",
+	"navbar-add-thread": "New Thread"
 }

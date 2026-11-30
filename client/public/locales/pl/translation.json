@@ -9,5 +9,7 @@
 	"register-page-confirm-password-field-placeholder": "Potwierdź hasło",
 	"register-page-primary-button-text": "Zarejestruj się",
 	"register-page-login-page-redirect": "<paragraph>Masz już konto? <redirect>Zaloguj się</redirect> tutaj.</paragraph>",
-	"register-page-header-text": "Utwórz konto"
+	"register-page-header-text": "Utwórz konto",
+	"navbar-main-menu": "Strona główna",
+	"navbar-add-thread": "Dodaj wątek"
 }
