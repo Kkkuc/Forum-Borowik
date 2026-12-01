@@ -1,12 +1,16 @@
+using Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
-public class AuthController : Controller
+[ApiController]
+[Route("api/[controller]")]
+public class AuthController(IAuthService authService) : Controller
 {
-    // GET
-    public IActionResult Index()
+    [HttpPost("register")]
+    public async Task<IActionResult> Register()
     {
-        return View();
+        authService.Register();
+        return Ok();
     }
 }
