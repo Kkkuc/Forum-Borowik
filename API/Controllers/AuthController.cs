@@ -1,4 +1,4 @@
-using Application.Interfaces;
+using Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;

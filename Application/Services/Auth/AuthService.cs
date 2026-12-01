@@ -1,6 +1,6 @@
-using Application.Interfaces;
+using Application.Interfaces.Auth;
 
-namespace Application.Services;
+namespace Application.Services.Auth;
 
 public class AuthService: IAuthService
 {
