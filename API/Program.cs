@@ -47,6 +47,18 @@ builder.Services
             NameClaimType = JwtRegisteredClaimNames.Nickname,
             RoleClaimType = "role"
         };
+        
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                if (context.Request.Cookies.TryGetValue("jwt", out var token))
+                {
+                    context.Token = token;
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 
 builder.Services.AddAuthorization();
