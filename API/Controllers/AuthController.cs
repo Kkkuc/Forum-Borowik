@@ -19,4 +19,15 @@ public class AuthController(IAuthService authService) : Controller
 
         return Ok($"User '{request.Login}' registered successfully.");
     }
+    
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginRequest request)
+    {
+        var token = await authService.Login(request);
+
+        if (token is null)
+            return Unauthorized("Invalid login/email or password.");
+
+        return Ok(new { token });
+    }
 }

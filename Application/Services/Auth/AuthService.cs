@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services.Auth;
 
-public class AuthService(AppDbContext context, IPasswordHasher<User> passwordHasher) : IAuthService
+public class AuthService(AppDbContext context, IPasswordHasher<User> passwordHasher, ITokenService tokenService) : IAuthService
 {
     public async Task<IdentityResult> Register(RegisterRequest request)
     {
@@ -43,5 +43,33 @@ public class AuthService(AppDbContext context, IPasswordHasher<User> passwordHas
         await context.SaveChangesAsync();
 
         return IdentityResult.Success;
+    }
+
+    public async Task<string?> Login(LoginRequest request)
+    {
+        var user = await context.Users.FirstOrDefaultAsync(u =>
+            u.Login == request.LoginOrEmail || u.Email == request.LoginOrEmail);
+
+        if (user is null)
+        {
+            return null;
+        }
+
+        var verification = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+        switch (verification)
+        {
+            case PasswordVerificationResult.Failed:
+                return null;
+            case PasswordVerificationResult.SuccessRehashNeeded:
+                user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
+                await context.SaveChangesAsync();
+                break;
+            case PasswordVerificationResult.Success:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+
+        return tokenService.CreateToken(user);
     }
 }
