@@ -20,7 +20,8 @@ public class TokenService(IOptions<JwtSettings> jwtSettings) : ITokenService
         [
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email!),
-            new(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}"),
+            new(JwtRegisteredClaimNames.Nickname, user.Nickname),
+            new("login", user.UserName!),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             .. roles.Select(role => new Claim("role", role))
         ];

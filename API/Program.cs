@@ -54,7 +54,7 @@ builder.Services
             ValidAudience = jwtSettings.Audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
             ClockSkew = TimeSpan.Zero,
-            NameClaimType = JwtRegisteredClaimNames.Name,
+            NameClaimType = JwtRegisteredClaimNames.Nickname,
             RoleClaimType = "role"
         };
     });

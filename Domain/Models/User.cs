@@ -4,6 +4,6 @@ namespace Domain.Models;
 
 public class User: IdentityUser<Guid>
 {
-    public string FirstName { get; set; } = string.Empty;
-    public string LastName { get; set; } = string.Empty;
+    public string Nickname { get; set; } = string.Empty;
+    
 }
