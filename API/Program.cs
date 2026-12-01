@@ -19,16 +19,6 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services
-    .AddIdentityCore<User>(options =>
-    {
-        options.User.RequireUniqueEmail = true;
-        // options.Password.RequiredLength = 8;
-        // options.Lockout.MaxFailedAccessAttempts = 5;
-    })
-    .AddRoles<IdentityRole<Guid>>()
-    .AddEntityFrameworkStores<AppDbContext>();
-
 var jwtSection = builder.Configuration.GetSection("JwtSettings");
 builder.Services.Configure<JwtSettings>(jwtSection);
 
@@ -62,6 +52,7 @@ builder.Services
 builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IHomePageService, HomePageService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 

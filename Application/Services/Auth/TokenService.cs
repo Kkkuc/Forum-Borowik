@@ -13,7 +13,7 @@ public class TokenService(IOptions<JwtSettings> jwtSettings) : ITokenService
 {
     private readonly JwtSettings _settings = jwtSettings.Value;
 
-    public string CreateToken(User user, IEnumerable<string> roles)
+    public string CreateToken(User user)
     {
         var expiresAt = DateTime.UtcNow.AddMinutes(_settings.ExpiryMinutes);
         List<Claim> claims =
@@ -21,9 +21,9 @@ public class TokenService(IOptions<JwtSettings> jwtSettings) : ITokenService
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email!),
             new(JwtRegisteredClaimNames.Nickname, user.Nickname),
-            new("login", user.UserName!),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            .. roles.Select(role => new Claim("role", role))
+            new("login", user.Login),
+            new("role", user.Role),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         ];
 
         var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.Key));
