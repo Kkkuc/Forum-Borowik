@@ -1,3 +1,4 @@
+using Application.DTOs.Auth;
 using Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,9 +9,14 @@ namespace API.Controllers;
 public class AuthController(IAuthService authService) : Controller
 {
     [HttpPost("register")]
-    public async Task<IActionResult> Register()
+    public async Task<IActionResult> Register(RegisterRequest request)
     {
-        authService.Register();
-        return Ok();
+        var result = await authService.Register(request);
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors.Select(e => e.Description));
+        }
+
+        return Ok($"User '{request.Login}' registered successfully.");
     }
 }

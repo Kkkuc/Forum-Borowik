@@ -1,6 +1,9 @@
+using Application.DTOs.Auth;
+using Microsoft.AspNetCore.Identity;
+
 namespace Application.Interfaces.Auth;
 
 public interface IAuthService
 {
-    void Register();
+    Task<IdentityResult> Register(RegisterRequest request);
 }
