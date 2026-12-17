@@ -9,12 +9,14 @@ If you are using Visual Studio you can use diffrent tools but i don't remember w
 
 To create new migration:
 ```bash
-dotnet ef migrations add <migration-name> --project Infrastructure --startup-project Api
+cd API
+dotnet ef migrations add <migration-name> --project ../Infrastructure
 ```
 
 To update database
 ```bash
-dotnet ef database update --project Infrastructure --startup-project API
+cd API
+dotnet ef database update --project ../Infrastructure 
 ```
 
 If we want to shorten a commend we need to add MigrationsAssembly (I guess, never tested it)
