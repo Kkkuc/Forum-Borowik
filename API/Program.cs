@@ -2,6 +2,7 @@ using Infrastructure.Data;
 using Application.Interfaces;
 using Application.Services;
 using Domain.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -44,5 +45,11 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>();
+
+app.MapPost("/api/auth/logout", async (SignInManager<ApplicationUser> signInManager) =>
+{
+    await signInManager.SignOutAsync();
+    return Results.Ok();
+}).RequireAuthorization();
 
 app.Run();
