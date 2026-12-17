@@ -39,3 +39,33 @@ cd API
 dotnet ef migrations add <migration-name>
 dotnet ef database update
 ```
+
+To work through IDE do one of these
+
+
+# Option 1
+DO NOT COMMIT TO GIT
+```appsettings.Development.json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=concert_ticket_manager;Username=your_user;Password=your_password"
+  }
+}
+```
+
+# Option 2
+In this case, leave `appsettings.Development.json` untouched.
+
+Write
+```bash
+cd API
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=<your_database_name>;Username=<your_user>;Password=<your_password>"
+```
+
