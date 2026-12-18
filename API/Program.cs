@@ -60,7 +60,4 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-// standard identity endpoints like /login, /register, /refresh, /confirmEmail, /resetPassword, /manage/info etc
-//app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>();
-
 app.Run();

@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using System.Text;
 using Application.DTOs;
 using Application.Interfaces;
@@ -12,7 +11,6 @@ public class AuthService(
     SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager) : IAuthService
 {
-    private IAuthService _authServiceImplementation;
 
     public async Task<IdentityResult> RegisterAsync(RegisterDto dto)
     {
