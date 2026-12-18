@@ -9,9 +9,15 @@ public class AuthService(
     SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager) : IAuthService
 {
-    public Task<IdentityResult> RegisterAsync(RegisterDto dto)
+    public async Task<IdentityResult> RegisterAsync(RegisterDto dto)
     {
-        throw new NotImplementedException();
+        var user = new ApplicationUser
+        {
+            Email = dto.Email,
+            UserName = dto.UserName
+        };
+
+        return await userManager.CreateAsync(user, dto.Password);
     }
 
     public async Task LogoutAsync()
