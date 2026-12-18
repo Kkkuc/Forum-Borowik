@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using System.Text;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Models;
@@ -10,6 +12,8 @@ public class AuthService(
     SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager) : IAuthService
 {
+    private IAuthService _authServiceImplementation;
+
     public async Task<IdentityResult> RegisterAsync(RegisterDto dto)
     {
         var login = dto.Login.Trim();
@@ -54,5 +58,19 @@ public class AuthService(
         return await signInManager.PasswordSignInAsync(
             user, dto.Password, isPersistent: dto.RememberMe, lockoutOnFailure: false);
         // TODO: Think about lockoutOnFailure
+    }
+
+    public async Task<string> Me(string userId)
+    {
+        var user = await userManager.FindByIdAsync(userId);
+        
+        var stringBuilder = new StringBuilder();
+        stringBuilder.AppendLine($"Id: {user.Id}");
+        stringBuilder.AppendLine($"Login: {user.Login}");
+        stringBuilder.AppendLine($"NormalizedLogin: {user.NormalizedLogin}");
+        stringBuilder.AppendLine($"UserName: {user.UserName}");
+        stringBuilder.AppendLine($"Email: {user.Email}");
+
+        return stringBuilder.ToString();
     }
 }

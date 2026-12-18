@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Models;
@@ -44,5 +45,17 @@ public class AuthController(IAuthService authService) : ControllerBase
             { RequiresTwoFactor: true } => Unauthorized("Required two-factor authentication."),
             _ => Unauthorized("Incorrect login or password.")
         };
+    }
+
+    [HttpGet("me")]
+    public async Task<IActionResult> Me()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId != null)
+        {
+            return Ok(await authService.Me(userId));
+        }
+
+        return BadRequest();
     }
 }
