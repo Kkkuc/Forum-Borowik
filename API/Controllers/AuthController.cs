@@ -1,3 +1,4 @@
+using Application.DTOs;
 using Domain.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -18,6 +19,11 @@ public class AuthController(
     public async Task<IActionResult> Logout()
     {
         await signInManager.SignOutAsync();
+        return Ok();
+    }
+
+    public async Task<IActionResult> Register(RegisterDto dto)
+    {
         return Ok();
     }
 }
