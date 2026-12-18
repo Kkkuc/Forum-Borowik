@@ -34,6 +34,15 @@ public class AuthController(IAuthService authService) : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginDto dto)
     {
-        return Ok();
+        var result = await authService.LoginAsync(dto);
+
+        return result switch
+        {
+            { Succeeded: true } => Ok(),
+            { IsLockedOut: true } => StatusCode(StatusCodes.Status423Locked, "Account is temporarily locked."),
+            { IsNotAllowed: true } => StatusCode(StatusCodes.Status403Forbidden, "Login is forbidden."),
+            { RequiresTwoFactor: true } => Unauthorized("Required two-factor authentication."),
+            _ => Unauthorized("Incorrect login or password.")
+        };
     }
 }

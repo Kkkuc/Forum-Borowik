@@ -42,8 +42,17 @@ public class AuthService(
         await signInManager.SignOutAsync();
     }
 
-    public Task<SignInResult> LoginAsync(LoginDto dto)
+    public async Task<SignInResult> LoginAsync(LoginDto dto)
     {
-        throw new NotImplementedException();
+        var normalizedLogin = dto.Login.Trim().ToUpperInvariant();
+        
+        var user = await userManager.Users.FirstOrDefaultAsync(u => u.NormalizedLogin == normalizedLogin);
+        if (user is null)
+        {
+            return SignInResult.Failed;
+        }
+        return await signInManager.PasswordSignInAsync(
+            user, dto.Password, isPersistent: dto.RememberMe, lockoutOnFailure: false);
+        // TODO: Think about lockoutOnFailure
     }
 }
