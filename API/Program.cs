@@ -37,19 +37,14 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-//app.UseHttpsRedirection();
+//app.UseHttpsRedirection(); //commented for easy testing with bruno
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
+// standard identity endpoints like /login, /register, /refresh, /confirmEmail, /resetPassword, /manage/info etc
 app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>();
-
-app.MapPost("/api/auth/logout", async (SignInManager<ApplicationUser> signInManager) =>
-{
-    await signInManager.SignOutAsync();
-    return Results.Ok();
-}).RequireAuthorization();
 
 app.Run();
