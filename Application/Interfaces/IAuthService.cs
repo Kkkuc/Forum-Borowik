@@ -7,4 +7,5 @@ public interface IAuthService
 {
     Task<IdentityResult> RegisterAsync(RegisterDto dto);
     Task LogoutAsync();
+    Task<SignInResult> LoginAsync(LoginDto dto);
 }
