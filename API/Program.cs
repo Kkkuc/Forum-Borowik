@@ -11,7 +11,7 @@ builder.Services.AddScoped<IHomePageService, HomePageService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddIdentityApiEndpoints<ApplicationUser>(options =>
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.Password.RequiredLength = 6;
         options.Password.RequireDigit = false;
@@ -21,7 +21,8 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>(options =>
         options.Password.RequireUppercase = false;
         options.Password.RequireLowercase = false;
     })
-    .AddEntityFrameworkStores<AppDbContext>();
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -31,20 +32,34 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.ExpireTimeSpan = TimeSpan.FromDays(7);
     options.SlidingExpiration = true;
+    
+    options.Events.OnRedirectToLogin = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
+    
 });
 
 builder.Services.AddAuthorization();
+
+// TODO: Add cors for easier frontend communication
 
 var app = builder.Build();
 
 //app.UseHttpsRedirection(); //commented for easy testing with bruno
 
+// TODO: After adding cors connect them before authentication by: app.UseCors("<policy name>");
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
 // standard identity endpoints like /login, /register, /refresh, /confirmEmail, /resetPassword, /manage/info etc
-app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>();
+//app.MapGroup("/api/auth").MapIdentityApi<ApplicationUser>();
 
 app.Run();
