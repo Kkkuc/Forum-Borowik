@@ -30,4 +30,10 @@ public class AuthController(IAuthService authService) : ControllerBase
 
         return Ok();
     }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginDto dto)
+    {
+        return Ok();
+    }
 }

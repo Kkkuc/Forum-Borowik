@@ -14,7 +14,8 @@ public class AuthService(
         var user = new ApplicationUser
         {
             Email = dto.Email,
-            UserName = dto.UserName
+            UserName = dto.UserName,
+            Login = dto.Login
         };
 
         return await userManager.CreateAsync(user, dto.Password);
