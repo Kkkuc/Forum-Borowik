@@ -1,3 +1,0 @@
-This file is a placeholder. 
-
-Here we will store Data Types Objects
