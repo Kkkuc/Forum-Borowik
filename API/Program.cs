@@ -23,6 +23,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         options.Password.RequireLowercase = false;
     })
     .AddEntityFrameworkStores<AppDbContext>()
+    // TODO: connect IdentityErrorDescriber
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>

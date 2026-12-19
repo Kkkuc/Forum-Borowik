@@ -24,6 +24,7 @@ public class AuthService(
         {
             return IdentityResult.Failed(new IdentityError
             {
+                //TODO: Use IdentityErrorDescriber
                 Code = "LoginRequired",
                 Description = "Login is required."
             });
@@ -33,6 +34,7 @@ public class AuthService(
         {
             return IdentityResult.Failed(new IdentityError
             {
+                //TODO: Use IdentityErrorDescriber
                 Code = "DuplicateLogin",
                 Description = "This login is already taken."
             });
