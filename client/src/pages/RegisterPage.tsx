@@ -6,7 +6,7 @@ import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
 import { register } from "../services/authService.ts";
-import {type RegisterPayload} from "../util/types/auth/RegisterPayload.ts";
+import type { RegisterPayload } from "../util/types/auth/RegisterPayload.ts";
 
 interface IdentityError {
 	code: string;
@@ -24,11 +24,13 @@ const RegisterPage = () => {
 	const { t } = useTranslation();
 
 	const handleRegister = async () => {
-		if(password !== confirmPassword) {
-			setErrors([{
-				code: 'PasswordMismatch',
-				description: t("register-page-password-dont-match")
-			}]);
+		if (password !== confirmPassword) {
+			setErrors([
+				{
+					code: "PasswordMismatch",
+					description: t("register-page-password-dont-match"),
+				},
+			]);
 			return;
 		}
 		const payload: RegisterPayload = {
@@ -36,23 +38,24 @@ const RegisterPage = () => {
 			email: email,
 			login: login,
 			password: password,
-			confirmPassword: confirmPassword
+			confirmPassword: confirmPassword,
 		};
 		try {
 			await register(payload);
-			navigate('/login');
+			navigate("/login");
 		} catch (err) {
-			if(Array.isArray(err.response?.data)){
+			if (Array.isArray(err.response?.data)) {
 				setErrors(err.response.data);
-			}else {
-				setErrors([{
-					code: 'Unknown',
-					description: t("register-page-unknown-error")
-				}]);
+			} else {
+				setErrors([
+					{
+						code: "Unknown",
+						description: t("register-page-unknown-error"),
+					},
+				]);
 			}
-
 		}
-	}
+	};
 
 	return (
 		<LoginCard>
@@ -99,9 +102,7 @@ const RegisterPage = () => {
 			/>
 			Errors:
 			{errors.map((err) => (
-				<li key={err.code}>
-					{err.description}
-				</li>
+				<li key={err.code}>{err.description}</li>
 			))}
 		</LoginCard>
 	);
