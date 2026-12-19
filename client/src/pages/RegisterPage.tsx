@@ -17,6 +17,18 @@ const RegisterPage = () => {
 	//const navigate = useNavigate();
 	const { t } = useTranslation();
 
+	function handleRegister() {
+		const payload: RegisterPayload = {
+			username: username,
+			email: email,
+			login: login,
+			password: password,
+			confirmPassword: confirmPassword
+		};
+		console.log('sending', payload);
+		console.log(register(payload));
+	}
+
 	return (
 		<LoginCard>
 			<h1 className="text-center dark:text-slate-50 pb-2">
@@ -54,19 +66,7 @@ const RegisterPage = () => {
 			/>
 			<PrimaryColorButton
 				value={t("register-page-primary-button-text")}
-				clickAction={() => {
-					const payload: RegisterPayload = {
-						username: username,
-						email: email,
-						login: login,
-						password: password,
-						confirmPassword: confirmPassword
-					};
-					console.log('sending', payload);
-					console.log(register(payload));
-
-					//navigate("/login")
-				}}
+				clickAction={handleRegister}
 			/>
 			<LoginCardDescription
 				redirectUrl="/login"
