@@ -7,6 +7,8 @@ import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
 
 const RegisterPage = () => {
+	const [username, setUsername] = useState<string>("");
+	const [email, setEmail] = useState<string>("");
 	const [login, setLogin] = useState<string>("");
 	const [password, setPassword] = useState<string>("");
 	const [confirmPassword, setConfirmPassword] = useState<string>("");
@@ -18,6 +20,18 @@ const RegisterPage = () => {
 			<h1 className="text-center dark:text-slate-50 pb-2">
 				{t("register-page-header-text")}
 			</h1>
+			<LineEdit
+				text={username}
+				setText={setUsername}
+				type="text"
+				placeholder={t("login-page-Username-field-placeholder")}
+			/>
+			<LineEdit
+				text={email}
+				setText={setEmail}
+				type="text"
+				placeholder={t("login-page-email-field-placeholder")}
+			/>
 			<LineEdit
 				text={login}
 				setText={setLogin}

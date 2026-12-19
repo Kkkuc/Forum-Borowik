@@ -3,6 +3,8 @@
 	"page-not-found-go-back-button": "Wróć",
 	"login-page-login-field-placeholder": "Login",
 	"login-page-password-field-placeholder": "Hasło",
+	"login-page-Username-field-placeholder": "Nazwa użytkownika",
+	"login-page-email-field-placeholder": "Email",
 	"login-page-primary-button-text": "Zaloguj się",
 	"login-page-register-page-redirect": "<paragraph>Nie masz jeszcze konta? <redirect>Zarejestruj się</redirect> tutaj.</paragraph>",
 	"login-page-header-text": "Forum Borowik",
