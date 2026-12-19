@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-//import { useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { LineEdit } from "../components/LineEdit";
 import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
@@ -8,16 +8,29 @@ import { PrimaryColorButton } from "../components/PrimaryColorButton";
 import { register } from "../services/authService.ts";
 import {type RegisterPayload} from "../util/types/auth/RegisterPayload.ts";
 
+interface IdentityError {
+	code: string;
+	description: string;
+}
+
 const RegisterPage = () => {
 	const [username, setUsername] = useState<string>("");
 	const [email, setEmail] = useState<string>("");
 	const [login, setLogin] = useState<string>("");
 	const [password, setPassword] = useState<string>("");
 	const [confirmPassword, setConfirmPassword] = useState<string>("");
-	//const navigate = useNavigate();
+	const [errors, setErrors] = useState<IdentityError[]>([]);
+	const navigate = useNavigate();
 	const { t } = useTranslation();
 
-	function handleRegister() {
+	const handleRegister = async () => {
+		if(password !== confirmPassword) {
+			setErrors([{
+				code: 'PasswordMismatch',
+				description: t("register-page-password-dont-match")
+			}]);
+			return;
+		}
 		const payload: RegisterPayload = {
 			username: username,
 			email: email,
@@ -25,8 +38,20 @@ const RegisterPage = () => {
 			password: password,
 			confirmPassword: confirmPassword
 		};
-		console.log('sending', payload);
-		console.log(register(payload));
+		try {
+			await register(payload);
+			navigate('/login');
+		} catch (err) {
+			if(Array.isArray(err.response?.data)){
+				setErrors(err.response.data);
+			}else {
+				setErrors([{
+					code: 'Unknown',
+					description: t("register-page-unknown-error")
+				}]);
+			}
+
+		}
 	}
 
 	return (
@@ -72,6 +97,12 @@ const RegisterPage = () => {
 				redirectUrl="/login"
 				translationKey="register-page-login-page-redirect"
 			/>
+			Errors:
+			{errors.map((err) => (
+				<li key={err.code}>
+					{err.description}
+				</li>
+			))}
 		</LoginCard>
 	);
 };
