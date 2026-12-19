@@ -59,13 +59,11 @@ builder.Services.AddCors(options =>
             .AllowCredentials();
     });
 });
-// TODO: Add cors for easier frontend communication
 
 var app = builder.Build();
 
 //app.UseHttpsRedirection(); //commented for easy testing with bruno
 
-// TODO: After adding cors connect them before authentication by: app.UseCors("<policy name>");
 
 app.UseCors();
 app.UseAuthentication();
