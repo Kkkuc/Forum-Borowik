@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+//import { useNavigate } from "react-router";
 import { LineEdit } from "../components/LineEdit";
 import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
+import { register } from "../services/authService.ts";
+import {type RegisterPayload} from "../util/types/auth/RegisterPayload.ts";
 
 const RegisterPage = () => {
 	const [username, setUsername] = useState<string>("");
@@ -12,7 +14,7 @@ const RegisterPage = () => {
 	const [login, setLogin] = useState<string>("");
 	const [password, setPassword] = useState<string>("");
 	const [confirmPassword, setConfirmPassword] = useState<string>("");
-	const navigate = useNavigate();
+	//const navigate = useNavigate();
 	const { t } = useTranslation();
 
 	return (
@@ -52,8 +54,19 @@ const RegisterPage = () => {
 			/>
 			<PrimaryColorButton
 				value={t("register-page-primary-button-text")}
-				// TODO: add actually sending register reqs
-				clickAction={() => navigate("/login")}
+				clickAction={() => {
+					const payload: RegisterPayload = {
+						username: username,
+						email: email,
+						login: login,
+						password: password,
+						confirmPassword: confirmPassword
+					};
+					console.log('sending', payload);
+					console.log(register(payload));
+
+					//navigate("/login")
+				}}
 			/>
 			<LoginCardDescription
 				redirectUrl="/login"

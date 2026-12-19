@@ -33,7 +33,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.ExpireTimeSpan = TimeSpan.FromDays(7);
     options.SlidingExpiration = true;
-    
+
     options.Events.OnRedirectToLogin = context =>
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -44,11 +44,21 @@ builder.Services.ConfigureApplicationCookie(options =>
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
         return Task.CompletedTask;
     };
-    
 });
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("http://localhost:5173",
+            "http://localhost:5000")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
 // TODO: Add cors for easier frontend communication
 
 var app = builder.Build();
@@ -56,6 +66,8 @@ var app = builder.Build();
 //app.UseHttpsRedirection(); //commented for easy testing with bruno
 
 // TODO: After adding cors connect them before authentication by: app.UseCors("<policy name>");
+
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
