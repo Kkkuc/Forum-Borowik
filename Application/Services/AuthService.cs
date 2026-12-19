@@ -19,6 +19,16 @@ public class AuthService(
         var email = dto.Email.Trim();
         var userName = dto.UserName;
         
+        // TODO: Add validator with RuleFor()
+        if (string.IsNullOrWhiteSpace(dto.Login))
+        {
+            return IdentityResult.Failed(new IdentityError
+            {
+                Code = "LoginRequired",
+                Description = "Login is required."
+            });
+        }
+        
         if (await userManager.Users.AnyAsync(u => u.NormalizedLogin == normalizedLogin))
         {
             return IdentityResult.Failed(new IdentityError
