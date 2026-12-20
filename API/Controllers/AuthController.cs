@@ -38,7 +38,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         return result switch
         {
             //TODO: Use IdentityErrorDescriber
-            { Succeeded: true } => Ok(),
+            { Succeeded: true } => Ok("Successfully logged in"),
             { IsLockedOut: true } => StatusCode(StatusCodes.Status423Locked, "Account is temporarily locked."),
             { IsNotAllowed: true } => StatusCode(StatusCodes.Status403Forbidden, "Login is forbidden."),
             { RequiresTwoFactor: true } => Unauthorized("Required two-factor authentication."),
