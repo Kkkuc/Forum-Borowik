@@ -4,11 +4,12 @@ import { useNavigate } from "react-router";
 import { LineEdit } from "../components/LineEdit";
 import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
+import { LoginCardErrors } from "../components/LoginCardErrors.tsx";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
 import { register } from "../services/authService.ts";
+import type { IdentityError } from "../util/types/auth/IdentityError.ts";
 import type { RegisterPayload } from "../util/types/auth/RegisterPayload.ts";
-import { LoginCardErrors } from "../components/LoginCardErrors.tsx";
-import type {IdentityError} from "../util/types/auth/IdentityError.ts";
+
 const RegisterPage = () => {
 	const [username, setUsername] = useState<string>("");
 	const [email, setEmail] = useState<string>("");
@@ -96,9 +97,7 @@ const RegisterPage = () => {
 				redirectUrl="/login"
 				translationKey="register-page-login-page-redirect"
 			/>
-			<LoginCardErrors
-				errors = {errors}
-			/>
+			<LoginCardErrors errors={errors} />
 		</LoginCard>
 	);
 };
