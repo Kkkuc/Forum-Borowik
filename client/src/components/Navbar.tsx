@@ -22,12 +22,23 @@ const Navbar = () => {
 		setIsLoggedIn(false);
 		navigate(0);
 	};
+	const handleLoginButton = () => {
+		navigate("/login");
+	};
+	const handleRegisterButton = () => {
+		navigate("/register");
+	};
 	return (
 		<nav className="flex flex-no-wrap fixed top-0 w-full bg-blue-600 text-slate-200 px-6 items-center shadow-lg rounded-b-sm justify-center">
 			{buttons.map((e) => (
 				<NavbarButton key={e.id} {...e} />
 			))}
-			{isLoggedIn && <button onClick={handleLogout}>logout</button>}
+			{isLoggedIn ? (<button onClick={handleLogout}>logout</button>) : (
+				<>
+					<button onClick={handleLoginButton}>Log in</button>
+					<button onClick={handleRegisterButton}>Register</button>
+				</>
+	)}
 		</nav>
 	);
 };

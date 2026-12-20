@@ -5,7 +5,7 @@ import { me } from "../services/authService.ts";
 export default function HomePage() {
 	const [info, setInfo] = useState("not logged");
 	useEffect(() => {
-		me().then((res) => setInfo(res.data));
+		me().then((res) => setInfo(res.data)).catch(() => setInfo("not logged"));
 	}, []);
 	return (
 		<div className="flex flex-col items-center bg-slate-100 dark:bg-slate-500 min-h-screen">
