@@ -20,3 +20,7 @@ export async function register(payload: RegisterPayload) {
 export async function login(credentials: LoginCredentials) {
 	return api.post("auth/login", credentials, {withCredentials: true});
 }
+
+export async function me(){
+	return api.get("auth/me", {withCredentials: true});
+}
