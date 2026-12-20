@@ -19,8 +19,8 @@ const LoginPage = () => {
 			login: login,
 			password: password,
 		};
-		const res = await Login(credentials);
-		console.log(res);
+		await Login(credentials);
+		// TODO: show error message
 		navigate("/");
 	};
 	return (
