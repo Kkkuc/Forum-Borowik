@@ -1,6 +1,6 @@
 import api from "../axios";
+import type { LoginCredentials } from "../util/types/auth/LoginCredentials.ts";
 import type { RegisterPayload } from "../util/types/auth/RegisterPayload.ts";
-import type {LoginCredentials} from "../util/types/auth/LoginCredentials.ts";
 
 export async function register(payload: RegisterPayload) {
 	return api
@@ -18,13 +18,13 @@ export async function register(payload: RegisterPayload) {
 }
 
 export async function login(credentials: LoginCredentials) {
-	return api.post("auth/login", credentials, {withCredentials: true});
+	return api.post("auth/login", credentials, { withCredentials: true });
 }
 
-export async function me(){
-	return api.get("auth/me", {withCredentials: true});
+export async function me() {
+	return api.get("auth/me", { withCredentials: true });
 }
 
-export async function logout(){
-	return api.post("auth/logout", {withCredentials: true});
+export async function logout() {
+	return api.post("auth/logout", { withCredentials: true });
 }

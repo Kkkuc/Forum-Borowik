@@ -1,8 +1,8 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
+import { logout, me } from "../services/authService.ts";
 import { NavbarButton, type NavbarButtonInterface } from "./NavbarButton";
-import {useEffect, useState} from "react";
-import {logout, me} from "../services/authService.ts";
-import {useNavigate} from "react-router";
 
 const Navbar = () => {
 	const { t } = useTranslation();
@@ -13,7 +13,9 @@ const Navbar = () => {
 	];
 	const [isLoggedIn, setIsLoggedIn] = useState(false);
 	useEffect(() => {
-		me().then(() => setIsLoggedIn(true)).catch(() => setIsLoggedIn(false));
+		me()
+			.then(() => setIsLoggedIn(true))
+			.catch(() => setIsLoggedIn(false));
 	}, []);
 	const handleLogout = async () => {
 		await logout();
@@ -25,13 +27,7 @@ const Navbar = () => {
 			{buttons.map((e) => (
 				<NavbarButton key={e.id} {...e} />
 			))}
-			{isLoggedIn && (
-				<button
-					onClick={handleLogout}
-				>
-					logout
-				</button>
-			)}
+			{isLoggedIn && <button onClick={handleLogout}>logout</button>}
 		</nav>
 	);
 };

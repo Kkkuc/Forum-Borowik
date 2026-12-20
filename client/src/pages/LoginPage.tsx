@@ -1,12 +1,12 @@
-import {useState} from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { LineEdit } from "../components/LineEdit";
 import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
-import type {LoginCredentials} from "../util/types/auth/LoginCredentials.ts";
 import { login as Login } from "../services/authService.ts";
+import type { LoginCredentials } from "../util/types/auth/LoginCredentials.ts";
 
 const LoginPage = () => {
 	const [login, setLogin] = useState<string>("");
