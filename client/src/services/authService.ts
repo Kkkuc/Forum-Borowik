@@ -1,5 +1,6 @@
 import api from "../axios";
 import type { RegisterPayload } from "../util/types/auth/RegisterPayload.ts";
+import type {LoginCredentials} from "../util/types/auth/LoginCredentials.ts";
 
 export async function register(payload: RegisterPayload) {
 	return api
@@ -14,4 +15,8 @@ export async function register(payload: RegisterPayload) {
 		});
 
 	// TODO: maybe we should login automatically after registration
+}
+
+export async function login(credentials: LoginCredentials) {
+	return api.post("auth/login", credentials, {withCredentials: true});
 }

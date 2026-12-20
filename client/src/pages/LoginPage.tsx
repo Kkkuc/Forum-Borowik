@@ -1,10 +1,12 @@
-import { useState } from "react";
+import {useState} from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { LineEdit } from "../components/LineEdit";
 import { LoginCard } from "../components/LoginCard";
 import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
+import type {LoginCredentials} from "../util/types/auth/LoginCredentials.ts";
+import { login as Login } from "../services/authService.ts";
 
 const LoginPage = () => {
 	const [login, setLogin] = useState<string>("");
@@ -12,6 +14,15 @@ const LoginPage = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 
+	const HandleLogin = async () => {
+		const credentials: LoginCredentials = {
+			login: login,
+			password: password,
+		};
+		const res = await Login(credentials);
+		console.log(res);
+		navigate("/");
+	};
 	return (
 		<LoginCard>
 			<h1 className="text-center dark:text-slate-50 pb-2">
@@ -31,9 +42,8 @@ const LoginPage = () => {
 			/>
 			<PrimaryColorButton
 				value={t("login-page-primary-button-text")}
-				// TODO: add actually sending login reqs
 				// TODO: we should consider adding constants instead of paths:V
-				clickAction={() => navigate("/")}
+				clickAction={HandleLogin}
 			/>
 
 			<LoginCardDescription
