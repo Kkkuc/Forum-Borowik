@@ -9,6 +9,8 @@ i18n
 	.use(initReactI18next)
 	.init({
 		fallbackLng: "en",
+		supportedLngs: ["pl", "en"],
+		load: "languageOnly",
 		debug: true, // turn off in production
 		interpolation: {
 			escapeValue: false,
