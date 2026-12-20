@@ -24,3 +24,7 @@ export async function login(credentials: LoginCredentials) {
 export async function me(){
 	return api.get("auth/me", {withCredentials: true});
 }
+
+export async function logout(){
+	return api.post("auth/logout", {withCredentials: true});
+}
