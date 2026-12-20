@@ -22,10 +22,10 @@ const Navbar = () => {
 		setIsLoggedIn(false);
 		navigate(0);
 	};
-	const handleLoginButton = () => {
+	const handleLoginRedirectionButton = () => {
 		navigate("/login");
 	};
-	const handleRegisterButton = () => {
+	const handleRegisterRedirectionButton = () => {
 		navigate("/register");
 	};
 	return (
@@ -35,8 +35,8 @@ const Navbar = () => {
 			))}
 			{isLoggedIn ? (<button onClick={handleLogout}>logout</button>) : (
 				<>
-					<button onClick={handleLoginButton}>Log in</button>
-					<button onClick={handleRegisterButton}>Register</button>
+					<button onClick={handleLoginRedirectionButton}>Log in</button>
+					<button onClick={handleRegisterRedirectionButton}>Register</button>
 				</>
 	)}
 		</nav>
