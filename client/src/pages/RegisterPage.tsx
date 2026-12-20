@@ -7,12 +7,8 @@ import { LoginCardDescription } from "../components/LoginCardDescription";
 import { PrimaryColorButton } from "../components/PrimaryColorButton";
 import { register } from "../services/authService.ts";
 import type { RegisterPayload } from "../util/types/auth/RegisterPayload.ts";
-
-interface IdentityError {
-	code: string;
-	description: string;
-}
-
+import { LoginCardErrors } from "../components/LoginCardErrors.tsx";
+import type {IdentityError} from "../util/types/auth/IdentityError.ts";
 const RegisterPage = () => {
 	const [username, setUsername] = useState<string>("");
 	const [email, setEmail] = useState<string>("");
@@ -100,10 +96,9 @@ const RegisterPage = () => {
 				redirectUrl="/login"
 				translationKey="register-page-login-page-redirect"
 			/>
-			Errors:
-			{errors.map((err) => (
-				<li key={err.code}>{err.description}</li>
-			))}
+			<LoginCardErrors
+				errors = {errors}
+			/>
 		</LoginCard>
 	);
 };
